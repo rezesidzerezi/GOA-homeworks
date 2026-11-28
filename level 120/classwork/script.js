@@ -14,25 +14,25 @@
 
 გამოიძახეთ ფუნქცია სამჯერ სხვადასხვა არგუმენტებით და ნახე კონსოლი*/ 
 
-// let sum = 0
+let sum = 0
 
-// function calculateScores(studentName , subject , ...scores){
-//     for(let i = 0;i < scores.length; i++){
-//         sum += scores[i]
-//     }
+function calculateScores(studentName , subject , ...scores){
+    for(let i = 0;i < scores.length; i++){
+        sum += scores[i]
+    }
 
-//     if(sum / scores.length >= 90){
-//         return "Excellent"
-//     }else if(sum / scores.length >= 70){
-//         return "Good"
-//     }else{
-//         return "Needs Improvement"
-//     }
-// }
+    if(sum / scores.length >= 90){
+        return "Excellent"
+    }else if(sum / scores.length >= 70){
+        return "Good"
+    }else{
+        return "Needs Improvement"
+    }
+}
 
-// console.log(calculateScores("rezi" , "math" , 90 , 10 , 99 , 80 , 99))
-// console.log(calculateScores("Gega" , "english" , 20 , 90 , 60 , 99 , 97))
-// console.log(calculateScores("dachi" , "geography" , 99 , 91 , 43 , 88 , 85))
+console.log(calculateScores("rezi" , "math" , 90 , 10 , 99 , 80 , 99))
+console.log(calculateScores("Gega" , "english" , 20 , 90 , 60 , 99 , 97))
+console.log(calculateScores("dachi" , "geography" , 99 , 91 , 43 , 88 , 85))
 
 
 /*2)const students = ["Goga", "Nika", "Ana", "Luka", "Mariam", "Gio"];
