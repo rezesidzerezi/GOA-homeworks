@@ -50,7 +50,7 @@
 // let allProducts = [...products1, ...products2]
 // let newcart = createCart("rezi", ...allProducts)
 
-// console.log(newCart)
+// console.log(newcart)
 
 /*3)const scores = [95, 88, 76, 92, 65, 100, 81];
 
