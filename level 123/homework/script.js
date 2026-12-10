@@ -385,7 +385,7 @@ Methods:
 //     deposit(amount){
 //         if(amount > 0){
 //             this.#balance += amount
-//             this.#transactions.append("Deposit Transaction: " + amount)
+//             this.#transactions.push("Deposit Transaction: " + amount)
 //         }else{
 //             return "ERROR"
 //         }
@@ -396,7 +396,7 @@ Methods:
 //             if(this.#balance > amount){
 //                 if(amount > 500 && this.#balance >= 1000){
 //                     this.#balance -= amount
-//                     this.#transactions.append("Withdraw Transaction: " + amount)
+//                     this.#transactions.push("Withdraw Transaction: " + amount)
 //                 }
 //             }
 //         }
@@ -405,16 +405,68 @@ Methods:
 //     transfer(otherAccount, amount){
 //         if(amount > 0){
 //             if(this.#balance > amount){
-//                 otherAccount.balance -= amount
-//                 this.#balance += amount
+//                 otherAccount.balance += amount
+//                 this.#balance -= amount
+//                 this.#transactions.push("Transfer Transaction: " + amount)
 //             }
+//         }
+//     }
+
+//     showInfo(){
+//         console.log(this.owner,this.accountNumber,this.#balance,this.#transactions)
+//     }
+// }
+
+// let acc1 = new BankAccount("dachi", 577437990, 1000, [])
+// let acc2 = new BankAccount("gio", 577389778, 1000, [])
+
+// acc1.transfer(acc2,300)
+// acc2.transfer(acc1,100)
+
+// class PremiumAccount extends BankAccount{
+//     #bonusBalance
+//     constructor(owner,accountNumber,balance,transactions,cashbackPercent,bonusBalance){
+//         super(owner,accountNumber,balance,transactions)
+//         this.cashbackPercent = cashbackPercent
+//         this.#bonusBalance = bonusBalance
+//     }
+
+//     get bonusBalance(){
+//         return this.#bonusBalance
+//     }
+
+//     set bonusBalance(amount){
+//         this.#bonusBalance = amount
+//     }
+
+//     addCashback(amount){
+//         this.#bonusBalance += (amount / 100) * this.cashbackPercent
+//     }
+
+//     useBonus(amount){
+//         if(this.#bonusBalance - amount >= 0){
+//             this.#bonusBalance - amount
 //         }
 //     }
 // }
 
-// BankAccount.transfer()
+// let prem1 = new PremiumAccount("rezi", 571189590, 1000000000, [], 15, 0)
+// let prem2 = new PremiumAccount("gega", 579755231, 1000, [], 10, 0)
 
+// prem1.deposit(1000)
+// prem2.deposit(10000)
+// prem1.withdraw(10000)
+// prem2.withdraw(100)
 
+// prem1.transfer(prem2,1000)
+// prem2.transfer(prem1,1000)
+
+// prem1.bonusBalance = 10000
+// prem1.useBonus(9000)
+// prem2.bonusBalance = 1000
+// prem2.useBonus(900)
+
+// console.log(acc1.Balance, acc2.Balance, prem1.Balance, prem2.Balance)
 
 /*5)შექმენით კლასი Character.
 
@@ -465,5 +517,190 @@ Methods:
 შესამოწმებელი მოქმედებები:
 
 შექმენით 3 Warrior. ჩაატარეთ შეტევები ერთმანეთზე, აღადგინეთ ენერგია, შეიძინეთ Potion და შეამოწმეთ მონეტებისა და სიცოცხლის ცვლილებები.*/ 
+
+// class Character{
+//     #health
+//     #energy
+//     constructor(name , level, health, energy){
+//         this.name = name
+//         this.level = level
+//         this.#health = health
+//         this.#energy = energy
+//     }
+
+//     get health(){
+//         return this.#health
+//     }
+
+//     set health(newhealth){
+//         if(this.#health >= 0 && this.#health <= 100){
+//             this.#health = newhealth
+//         }
+//     }
+
+//     get energy(){
+//         return this.#energy
+//     }
+
+//     set energy(newenergy){
+//         if(this.#energy >= 0 && this.#energy <= 100){
+//             this.#energy = newenergy
+//         }
+//     }
+
+//     takeDamage(damage){
+//         if(damage > 0){
+//             this.#health - damage
+//             if(this.#health == 0){
+//                 console.log("Character defeated!")
+//             }
+//         }
+//     }
+
+
+//     heal(amount){
+//         if(amount > 0 && this.#health != 100){
+//             if(this.#health + amount > 100){
+//                 this.#health += 100 - this.health
+//             }else{
+//                 this.#health += amount
+//             }
+//         }
+//     }
+
+//     rest(){
+//         if(this.#energy + 30 > 100){
+//             this.#energy += 100 - this.#energy
+//         }else{
+//             this.#energy += 30
+//         }
+//     }
+
+
+//     showStats(){
+//         console.log(this.#energy,this.#health,this.name,this.level)
+//     }
+// }
+
+// class Warrior extends Character{
+//     #coins
+//     constructor(name , level, health, energy, weapon, attackPower, coins){
+//         super(name,level,health,energy)
+//         this.weapon = weapon
+//         this.attackPower = attackPower
+//         this.#coins = coins
+//     }
+
+
+//     get coins(){
+//         return this.#coins
+//     }
+
+//     set energy(newcoins){
+//         if(this.#coins >= 0 ){
+//             this.#coins = newcoins
+//         }
+//     }
+
+
+//     attack(enemy){
+//         if(enemy.energy >= 20){
+//             if(this.health > 0){
+//                 this.health -= enemy.attackPower
+//                 enemy.energy -= 20
+//                 enemy.#coins += 10
+//             }
+//         }
+//     }
+
+
+//     buyPotion(price){
+//         if(this.#coins - price >= 0 && this.health != 100){
+//             this.#coins -= price
+//             this.health += 30
+//         }
+//     }
+
+//     showWarriorInfo(){
+//         return this.name + " " + this.level + " " + this.energy + " " + this.weapon + " " + this.attackPower + " " + this.#coins
+//     }
+// }
+
+// let Warrior1 = new Warrior("Gega", 10, 100, 100, "Dagger", 50, 0)
+// let Warrior2 = new Warrior("Rezi", 5, 100, 100, "Wilkinson", 80, 0)
+// let Warrior3 = new Warrior("Dachi", 8, 100, 100, "Shadow Sword", 30, 0)
+
+// Warrior1.attack(Warrior2)
+// Warrior2.attack(Warrior3)
+// Warrior3.attack(Warrior1)
+
+// Warrior1.rest()
+// Warrior2.rest()
+// Warrior3.rest()
+
+// Warrior1.buyPotion(20)
+// Warrior2.buyPotion(15)
+// Warrior3.buyPotion(5)
+
+// console.log(Warrior1.showWarriorInfo())
+// console.log(Warrior2.showWarriorInfo())
+// console.log(Warrior3.showWarriorInfo())
+
+
+
+
+/*6)შექმენით კლასი Car.
+
+Properties:
+- brand
+- model
+- year
+- #price
+- #fuel — საწყისი მნიშვნელობა 50.
+Getter / Setter:
+- Getter და Setter price.
+- Getter და Setter fuel.
+- საწვავი უნდა იყოს 0-დან 100-მდე.
+- ფასი უნდა იყოს 0-ზე მეტი.
+Methods:
+
+1. drive(kilometers)
+- შეამოწმოს, არის თუ არა მანძილი დადებითი.
+- ყოველ 10 კილომეტრზე დაიხარჯოს 2 ლიტრი საწვავი.
+- თუ საწვავი საკმარისი არ არის, მგზავრობა არ შესრულდეს.
+- წარმატების შემთხვევაში შეამციროს საწვავი.
+2. refuel(amount)
+- შეამოწმოს საწვავის რაოდენობა.
+- არ დაუშვას 100 ლიტრზე მეტი საწვავი.
+- თუ ჩასამატებელი საწვავი ავზში აღარ ეტევა, შესაბამისი შეტყობინება გამოიტანოს.
+3. sellCar()
+- თუ მანქანა 5 წელზე ძველია, ფასს დააკლოს 15%.
+- თუ მანქანის საწვავი 10-ზე ნაკლებია, ფასს დამატებით დააკლოს 5%.
+- დააბრუნოს საბოლოო გასაყიდი ფასი.
+4. showInfo() — გამოიტანოს მანქანის სრული ინფორმაცია.
+
+შექმენით კლასი ElectricCar, რომელიც მემკვიდრეობით მიიღებს Car კლასს.
+- დაამატეთ batteryCapacity.
+- დაამატეთ Private Property #battery, საწყისი მნიშვნელობით 100.
+- გამოიყენეთ super.
+- შექმენით Getter და Setter battery.
+- ბატარეა უნდა იყოს 0-დან 100-მდე.
+დამატებითი Methods:
+
+1. charge(amount)
+- შეამოწმოს დასამუხტი რაოდენობა.
+- არ დაუშვას ბატარეის 100-ზე მეტი მნიშვნელობა.
+- თუ ბატარეა უკვე სავსეა, დატენვა არ შესრულდეს.
+2. driveElectric(kilometers)
+- ყოველ 10 კილომეტრზე დაიხარჯოს ბატარეის 5%.
+- შეამოწმოს, აქვს თუ არა მანქანას საკმარისი ბატარეა.
+- თუ საკმარისია, შეამციროს ბატარეა.
+3. calculateBatteryDistance()
+- გამოთვალოს, რამდენი კილომეტრის გავლა შეუძლია დარჩენილი ბატარეით.
+შესამოწმებელი მოქმედებები:
+
+შექმენით 2 ჩვეულებრივი მანქანა და 2 ელექტრომობილი. შეამოწმეთ საწვავის შევსება, მგზავრობა, ბატარეის დატენვა, დარჩენილი მანძილის გამოთვლა და მანქანების გაყიდვის ფასი.*/ 
+
+
 
 
