@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goal-Oriented Academy • GOA | Register & Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="contact-bg">
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                <img class="brand-logo-img" src="images/goa_logo.png" alt="GOA Logo">
+                <span>GOA</span>
+                <span class="logo-sub">Goal-Oriented Academy</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Main</a>
+                <a href="introduction.html" class="nav-link">Introduction</a>
+                <a href="hackathon.html" class="nav-link">Hackathon</a>
+                <a href="register-contact.html" class="nav-link active">Register & Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <div class="register-layout">
+            <section class="why-goa-box">
+                <h1 class="page-title">რატომ უნდა შემოუერთდე GOA-ს?</h1>
+                <p class="why-text">
+                    GOA-ში სწავლა ნიშნავს მუდმივ განვითარებას. აქ შენ ისწავლი პროგრამირებას ნულიდან პროფესიონალურ დონემდე, გაიჩენ მიზანდასახულ მეგობრებს, მონაწილეობას მიიღებ მასშტაბურ ჰაკათონებში და გამოიმუშავებ დისციპლინას, რომელიც ცხოვრების ნებისმიერ ეტაპზე გამოგადგება.
+                </p>
+
+                <div class="video-box">
+                    <h3 class="video-title">ამ ვიდეოს ნახვის შემდეგ მიხვდები თუ რატომ უნდა შემოუერთდე GOA-ს:</h3>
+                    <video class="goa-video" controls>
+                        <source src="images/GOA - მატრიციდან გაქცევა.mp4" type="video/mp4">
+                    </video>
+                    <p class="video-fallback">
+                        უყურე სხვა მასალებს YouTube-ზე:
+                        <a href="https://www.youtube.com/@Goal_Oriented_Academy__GOA">Goal-Oriented Academy</a>
+                    </p>
+                </div>
+            </section>
+
+            <section class="register-form-box">
+                <h2 class="section-heading">დარეგისტრირდი GOA-ში</h2>
+                <p class="form-sub">შეავსე მონაცემები და ჩვენი გუნდი მალე დაგიკავშირდება</p>
+
+                <form class="goa-form">
+                    <div class="form-group">
+                        <label for="fullname">სახელი და გვარი</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="მაგ: რეზი რეზესიძე" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">ასაკი</label>
+                        <input type="number" id="age" name="age" placeholder="მაგ: 15" min="1" max="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">ელფოსტა</label>
+                        <input type="email" id="email" name="email" placeholder="მაგ: rezi12345@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fb-link">Facebook პროფილის ლინკი</label>
+                        <input type="url" id="fb-link" name="fb-link" placeholder="https://www.facebook.com/..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">სასურველი მიმართულება</label>
+                        <select id="course" name="course">
+                            <option value="web">Web Development</option>
+                            <option value="game">Game Development</option>
+                            <option value="robotics">Robotics</option>
+                            <option value="cyber">Cyber Security</option>
+                            <option value="design">Graphic Design</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-submit">რეგისტრაციის გაგზავნა</button>
+                </form>
+            </section>
+        </div>
+
+        <section class="contact-bottom-section">
+            <h2 class="section-heading">საკონტაქტო ინფორმაცია (Contact)</h2>
+            <div class="contact-cards">
+                <div class="contact-item">
+                    <span class="contact-label">Facebook:</span>
+                    <a href="https://www.facebook.com/nika11keshelava" class="contact-link">
+                        https://www.facebook.com/nika11keshelava
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-label">YouTube:</span>
+                    <a href="https://www.youtube.com/@Goal_Oriented_Academy__GOA" class="contact-link">
+                        https://www.youtube.com/@Goal_Oriented_Academy__GOA
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-label">მისამართი:</span>
+                    <span class="contact-address">
+                        საბურთალო, შარტავას 43, თეთრი კვადრატის ბიზნეს ცენტრი, Tbilisi, Georgia
+                    </span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Goal-Oriented Academy • GOA</p>
+    </footer>
+</body>
+</html>
