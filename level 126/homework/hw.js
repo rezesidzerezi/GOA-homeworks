@@ -229,72 +229,72 @@ JavaScript-ში შეასრულეთ:
     - სხვა შემთხვევაში — Needs Improvement.
 10. statistics ელემენტიდან გამოიტანეთ innerText, textContent და innerHTML.*/ 
 
-let students = document.querySelectorAll(".student")
+// let students = document.querySelectorAll(".student")
 
-students.forEach((item,index) =>{
-    console.log(index,item.querySelector("h2").textContent)
-})
+// students.forEach((item,index) =>{
+//     console.log(index,item.querySelector("h2").textContent)
+// })
 
-let realList = Array.from(students)
+// let realList = Array.from(students)
 
-let names = realList.map((item)=>{
-    return item.querySelector("h2").textContent
-})
+// let names = realList.map((item)=>{
+//     return item.querySelector("h2").textContent
+// })
 
-console.log(names)
+// console.log(names)
 
-let moreThan80 = realList.filter(item =>{
-    let score = Number(item.querySelectorAll("p")[1].textContent)
+// let moreThan80 = realList.filter(item =>{
+//     let score = Number(item.querySelectorAll("p")[1].textContent)
 
-    return score > 80
-})
+//     return score > 80
+// })
 
-console.log(moreThan80)
+// console.log(moreThan80)
 
-let score95 = realList.find(item =>{
-    let score = Number(item.querySelectorAll("p")[1].textContent)
+// let score95 = realList.find(item =>{
+//     let score = Number(item.querySelectorAll("p")[1].textContent)
 
-    return score === 95
-})
+//     return score === 95
+// })
 
-console.log(score95)
-
-
-let age = realList.findIndex(item => {
-    let age = Number(item.querySelectorAll("p")[0].textContent)
-
-    return age === 20
-})
-
-console.log(age)
-
-let score100 = realList.some(item =>{
-    let score = Number(item.querySelectorAll("p")[1].textContent)
-
-    return score === 100
-})
-
-console.log(score100)
+// console.log(score95)
 
 
-let morethan50 = realList.every(item =>{
-    let score = Number(item.querySelectorAll("p")[1].textContent)
+// let age = realList.findIndex(item => {
+//     let age = Number(item.querySelectorAll("p")[0].textContent)
+
+//     return age === 20
+// })
+
+// console.log(age)
+
+// let score100 = realList.some(item =>{
+//     let score = Number(item.querySelectorAll("p")[1].textContent)
+
+//     return score === 100
+// })
+
+// console.log(score100)
 
 
-    return score > 50
-})
+// let morethan50 = realList.every(item =>{
+//     let score = Number(item.querySelectorAll("p")[1].textContent)
 
-console.log(morethan50)
 
-students.forEach(item =>{
-    let score = Number(item.querySelectorAll("p")[1].textContent)
+//     return score > 50
+// })
 
-    if(score > 90){
-        item.innerHTML += "<p>Excellent</p>"
-    }else if(score > 70){
-        item.innerHTML += "<p>good</p>"
-    }else{
-        item.innerHTML += "<p>needs improvement</p>"
-    }
-})
+// console.log(morethan50)
+
+// students.forEach(item =>{
+//     let score = Number(item.querySelectorAll("p")[1].textContent)
+
+//     if(score > 90){
+//         item.innerHTML += "<p>Excellent</p>"
+//     }else if(score > 70){
+//         item.innerHTML += "<p>good</p>"
+//     }else{
+//         item.innerHTML += "<p>needs improvement</p>"
+//     }
+// })
 
